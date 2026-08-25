@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Ayush Code Editor - Compiler</title>
+
+<link rel="stylesheet"
+href="../style.css">
+
+</head>
+
+<body>
+
+<header>
+    <div>
+        <nav>
+
+<a href="../index.html">Home</a>
+
+<a href="compiler.html">Compiler</a>
+
+<a href="languages.html">Languages</a>
+
+<a href="documentation.html">Documentation</a>
+
+<a href="about.html">About</a>
+
+<a href="contact.html">Contact</a>
+
+</nav>
+    </div>
+
+<div class="logo">
+
+<i class="fa-solid fa-code"></i>
+
+<h2>Ayush Code Editor</h2>
+
+</div>
+
+
+</header>
+
+
+<main class="container">
+
+    <!-- CODE EDITOR -->
+
+    <div class="editor-panel">
+
+        <div class="toolbar">
+
+            <select id="language">
+
+                <option value="python">
+                    Python
+                </option>
+
+                <option value="java">
+                    Java
+                </option>
+
+                <option value="c">
+                    C
+                </option>
+
+                <option value="c++">
+                    C++
+                </option>
+
+                <option value="javascript">
+                    JavaScript
+                </option>
+
+            </select>
+
+
+            <div class="buttons">
+
+                <button id="run">
+
+                    ▶ Run
+
+                </button>
+
+                <button id="save">
+
+                    💾 Save
+
+                </button>
+
+                <button id="copy">
+
+                    📋 Copy
+
+                </button>
+
+                <button id="clear">
+
+                    🗑 Clear
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="editor">
+
+<textarea
+id="code"
+placeholder="Write your code here..."></textarea>
+
+        </div>
+
+    </div>
+
+
+    <!-- INPUT + OUTPUT -->
+
+    <div class="right-panel">
+
+
+        <div class="panel-card">
+
+            <h3>
+                📥 Input
+            </h3>
+
+<textarea
+id="input"
+placeholder="Enter input here..."></textarea>
+
+        </div>
+
+
+        <div class="panel-card">
+
+            <h3>
+                📤 Output
+            </h3>
+
+<pre id="output">
+Your program output will appear here...
+</pre>
+
+        </div>
+
+
+        <div class="status-bar">
+
+            🟢 Status: Ready
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<footer>
+
+<p>
+© 2026 Ayush Code Editor
+</p>
+
+
+</footer>
+
+
+<script src="../script.js"></script>
+
+</body>
+
+</html>

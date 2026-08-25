@@ -1,0 +1,1197 @@
+/* =====================================================
+   Ayush Code Editor v2.0
+   Part 1A - Reset + Theme + Header
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#0b1120;
+    --bg2:#111827;
+
+    --card:#172033;
+    --card2:#1f2937;
+
+    --border:#334155;
+
+    --text:#ffffff;
+    --text2:#cbd5e1;
+
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+
+    --success:#22c55e;
+    --danger:#ef4444;
+    --warning:#f59e0b;
+
+    --radius:14px;
+
+    --shadow:
+    0 10px 30px rgba(0,0,0,.35);
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+
+    width:100%;
+
+    height:72px;
+
+    background:var(--bg2);
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 28px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.logo i{
+
+    font-size:28px;
+
+    color:#3b82f6;
+
+}
+
+.logo h2{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+}
+
+/* ===========================
+   NAVIGATION
+=========================== */
+
+nav{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:26px;
+
+}
+
+nav a{
+
+    color:var(--text2);
+
+    text-decoration:none;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.30s;
+
+    position:relative;
+
+}
+
+nav a:hover{
+
+    color:white;
+
+}
+
+nav a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:#3b82f6;
+
+    transition:.30s;
+
+}
+
+nav a:hover::after{
+
+    width:100%;
+
+}
+
+/* ===========================
+   RIGHT BUTTON
+=========================== */
+
+.header-right{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.header-right button{
+
+    width:46px;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--card);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:var(--shadow);
+
+}
+
+.header-right button:hover{
+
+    background:var(--primary);
+
+    transform:translateY(-2px);
+
+}/* =====================================================
+   Ayush Code Editor v2.0
+   Part 1B - Main Layout + Editor
+===================================================== */
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+
+.container{
+
+    max-width:1500px;
+
+    margin:30px auto;
+
+    padding:0 20px;
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:20px;
+
+}
+
+/* ===========================
+   EDITOR PANEL
+=========================== */
+
+.editor-panel{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ===========================
+   TOOLBAR
+=========================== */
+
+.toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:15px 20px;
+
+    background:var(--bg2);
+
+    border-bottom:1px solid var(--border);
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===========================
+   LANGUAGE SELECT
+=========================== */
+
+#language{
+
+    width:180px;
+
+    height:48px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    padding:0 15px;
+
+    background:var(--card2);
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+}
+
+/* ===========================
+   BUTTON GROUP
+=========================== */
+
+.buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+.buttons button{
+
+    min-width:110px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.30s;
+
+}
+
+#run{
+
+    background:var(--success);
+
+}
+
+#save{
+
+    background:var(--primary);
+
+}
+
+#copy{
+
+    background:#64748b;
+
+}
+
+#clear{
+
+    background:var(--danger);
+
+}
+
+.buttons button:hover{
+
+    transform:translateY(-3px);
+
+    filter:brightness(1.08);
+
+}
+
+/* ===========================
+   CODE EDITOR
+=========================== */
+
+.editor{
+
+    width:100%;
+
+}
+
+#code{
+
+    width:100%;
+
+    min-height:650px;
+
+    padding:22px;
+
+    border:none;
+
+    outline:none;
+
+    resize:vertical;
+
+    background:#0d1320;
+
+    color:#e2e8f0;
+
+    font-family:Consolas,"Courier New",monospace;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}/* =====================================================
+   Ayush Code Editor v2.0
+   Part 1C - Right Panel + Footer + Responsive
+===================================================== */
+
+/* ===========================
+   RIGHT PANEL
+=========================== */
+
+.right-panel{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.panel-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.panel-card h3{
+    padding:15px 20px;
+    background:var(--bg2);
+    border-bottom:1px solid var(--border);
+    font-size:16px;
+}
+
+#input{
+    width:100%;
+    min-height:150px;
+    padding:18px;
+    border:none;
+    outline:none;
+    resize:vertical;
+    background:#0d1320;
+    color:white;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:14px;
+}
+
+#output{
+    min-height:260px;
+    padding:18px;
+    background:#0d1320;
+    color:#22c55e;
+    font-family:Consolas,"Courier New",monospace;
+    white-space:pre-wrap;
+    overflow:auto;
+}
+
+.status-bar{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:15px 20px;
+    color:#22c55e;
+    font-weight:600;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+    margin-top:30px;
+    padding:20px;
+    background:var(--bg2);
+    border-top:1px solid var(--border);
+    text-align:center;
+    color:var(--text2);
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#475569;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:900px){
+
+.container{
+    grid-template-columns:1fr;
+}
+
+.toolbar{
+    flex-direction:column;
+    align-items:stretch;
+}
+
+.buttons{
+    width:100%;
+}
+
+.buttons button{
+    flex:1;
+}
+
+#language{
+    width:100%;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+    flex-direction:column;
+    height:auto;
+    padding:15px;
+    gap:15px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.logo h2{
+    font-size:18px;
+}
+
+#code{
+    min-height:450px;
+    font-size:14px;
+}
+/* =====================================================
+   Ayush Code Editor v2.0
+   Part 2A - Languages Page
+===================================================== */
+
+.languages-page{
+
+    max-width:1400px;
+
+    margin:auto;
+
+    padding:50px 20px;
+
+}
+
+.languages-page h1{
+
+    font-size:42px;
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+}
+
+.languages-page p{
+
+    text-align:center;
+
+    color:var(--text2);
+
+    margin-bottom:40px;
+
+}
+
+.language-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+.language-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:30px;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+    box-shadow:var(--shadow);
+
+}
+
+.language-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#3b82f6;
+
+}
+
+.language-card i{
+
+    font-size:55px;
+
+    color:#3b82f6;
+
+    margin-bottom:20px;
+
+}
+
+.language-card h2{
+
+    font-size:24px;
+
+    margin-bottom:15px;
+
+}
+
+.language-card p{
+
+    text-align:left;
+
+    color:var(--text2);
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+
+}
+
+.language-card a{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.language-card a:hover{
+
+    background:var(--primary-hover);
+
+}
+
+.language-card.python i{
+
+    color:#ffd43b;
+
+}
+
+.language-card.java i{
+
+    color:#f89820;
+
+}
+
+.language-card.c i{
+
+    color:#3b82f6;
+
+}
+
+.language-card.cpp i{
+
+    color:#2563eb;
+
+}
+
+.language-card.javascript i{
+
+    color:#facc15;
+
+}
+
+.language-card.html i{
+
+    color:#ef4444;
+
+}
+
+.language-card.css i{
+
+    color:#0ea5e9;
+
+}
+
+.language-card.sql i{
+
+    color:#10b981;
+
+}
+
+.language-card.php i{
+
+    color:#8b5cf6;
+
+}
+
+/* ========= Mobile ========= */
+
+@media(max-width:700px){
+
+.languages-page h1{
+
+    font-size:32px;
+
+}
+
+.language-card{
+
+    padding:22px;
+
+}
+
+.language-card i{
+
+    font-size:45px;
+
+}
+
+}
+}/* =====================================================
+   Ayush Code Editor v2.0
+   Part 2B - Documentation Page
+===================================================== */
+
+.documentation-page{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:50px 20px;
+
+}
+
+.documentation-page h1{
+
+    font-size:42px;
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+}
+
+.documentation-page .intro{
+
+    text-align:center;
+
+    color:var(--text2);
+
+    margin-bottom:40px;
+
+    font-size:17px;
+
+}
+
+.docs-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:30px;
+
+    margin-bottom:25px;
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+}
+
+.docs-card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:#3b82f6;
+
+}
+
+.docs-card h2{
+
+    font-size:25px;
+
+    margin-bottom:18px;
+
+    color:#60a5fa;
+
+}
+
+.docs-card p{
+
+    color:var(--text2);
+
+    line-height:1.9;
+
+    margin-bottom:15px;
+
+}
+
+.docs-card ul{
+
+    margin-left:22px;
+
+    color:var(--text2);
+
+    line-height:2;
+
+}
+
+.docs-card li{
+
+    margin-bottom:8px;
+
+}
+
+.docs-card pre{
+
+    background:#0d1320;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    padding:20px;
+
+    overflow-x:auto;
+
+    color:#22c55e;
+
+    font-family:Consolas,"Courier New",monospace;
+
+    font-size:14px;
+
+    margin-top:15px;
+
+}
+
+.docs-card code{
+
+    color:#22c55e;
+
+}
+
+.note-box{
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border-left:5px solid #f59e0b;
+
+    background:#1f2937;
+
+    border-radius:10px;
+
+    color:#f8fafc;
+
+}
+
+.warning-box{
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border-left:5px solid #ef4444;
+
+    background:#1f2937;
+
+    border-radius:10px;
+
+    color:#f8fafc;
+
+}
+
+.success-box{
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border-left:5px solid #22c55e;
+
+    background:#1f2937;
+
+    border-radius:10px;
+
+    color:#f8fafc;
+
+}
+
+/* ========= Mobile ========= */
+
+@media(max-width:700px){
+
+.documentation-page h1{
+
+    font-size:32px;
+
+}
+
+.docs-card{
+
+    padding:22px;
+
+}
+
+.docs-card h2{
+
+    font-size:22px;
+
+}
+
+.docs-card pre{
+
+    font-size:13px;
+
+}
+
+}/* =====================================================
+   Ayush Code Editor v2.0
+   Part 2C - About + Contact Page
+===================================================== */
+
+/* ===========================
+   ABOUT PAGE
+=========================== */
+
+.about-page{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.about-hero{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.about-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    font-size:40px;
+    color:#fff;
+}
+
+.about-hero h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.about-hero p{
+    color:var(--text2);
+}
+
+.about-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+.about-card:hover{
+    transform:translateY(-5px);
+    border-color:#3b82f6;
+}
+
+.about-card h2{
+    margin-bottom:15px;
+    color:#60a5fa;
+}
+
+.about-card p,
+.about-card li{
+    color:var(--text2);
+    line-height:1.8;
+}
+
+.about-card ul{
+    padding-left:22px;
+}
+
+.feature-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:20px;
+}
+
+.feature-item{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+}
+
+.feature-item h3{
+    margin-bottom:10px;
+}
+
+.about-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.main-button,
+.secondary-button{
+    padding:14px 26px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.main-button{
+    background:var(--primary);
+    color:#fff;
+}
+
+.secondary-button{
+    background:var(--card2);
+    color:#fff;
+    border:1px solid var(--border);
+}
+
+.main-button:hover,
+.secondary-button:hover{
+    transform:translateY(-3px);
+}
+
+/* ===========================
+   CONTACT PAGE
+=========================== */
+
+.contact-page{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.contact-hero{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.contact-hero h1{
+    font-size:42px;
+}
+
+.contact-hero p{
+    color:var(--text2);
+    margin-top:10px;
+}
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:25px;
+}
+
+.contact-info,
+.contact-form{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px;
+    box-shadow:var(--shadow);
+}
+
+.contact-item{
+    margin:20px 0;
+}
+
+.contact-item h3{
+    color:#60a5fa;
+    margin-bottom:6px;
+}
+
+.contact-item p{
+    color:var(--text2);
+}
+
+.contact-form form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#0d1320;
+    color:#fff;
+    font-family:"Poppins",sans-serif;
+}
+
+.contact-form textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+.contact-form button{
+    height:50px;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.contact-form button:hover{
+    background:var(--primary-hover);
+}
+
+#contactStatus{
+    margin-top:15px;
+    color:#22c55e;
+    text-align:center;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.contact-container{
+    grid-template-columns:1fr;
+}
+
+.about-hero h1,
+.contact-hero h1{
+    font-size:32px;
+}
+
+}
